@@ -27,13 +27,16 @@ change or are removed; commit messages alone are not sufficient.
   ready-for-review PR rather than one meant to trigger bots, and hands off to
   `sol-loop` instead of `babysit-pr` when a review was requested.
   Upstream edits to `babysit-pr` are not merged; their substance goes into
-  `full-send` and `sol-loop` instead. For example, the upstream rule to prove
-  each fix and keep a permanent test only when it meets the repo's testing
-  bar is carried by `full-send` step 5 and `sol-loop`.
+  `full-send`, `sol-loop`, and `takeover` instead. For example, the upstream
+  rule to prove each fix and keep a permanent test only when it meets the
+  repo's testing bar is carried by `full-send` (step 5 and Proof), `sol-loop`
+  (including citing that bar when declining a test ask), and `takeover`'s CI
+  repairs.
 - `sol-loop`'s reviewer brief marks added doc prose the intent does not need
   (restated ticket behavior, implementation narration, work history) as a
   should rather than a nit, so the implementer deletes it or argues for it;
-  upstream only asks for bugs, so such prose went unflagged.
+  upstream flags unneeded code, guards, and tests but not doc prose, so such
+  prose went unflagged.
 - No workflow requires a GitHub review bot to run. Required CI checks and
   GitHub approvals still apply; delegated review never bypasses protection.
   Host PR notifications may wait for these delivery gates, separately from

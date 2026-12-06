@@ -94,7 +94,8 @@ is a nit, whatever label it came with.
   clears the repo's testing bar; delete throwaway repro tests after
   verifying. Never add tests to satisfy a nit or optional suggestion.
 - Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or nit: decline in one line. List as follow-up.
+- Out of scope or nit: decline in one line, citing the repo's testing bar
+  when declining a test ask. List as follow-up.
 
 Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
 review grew the diff, cut first. Do not agree just to end the loop.
