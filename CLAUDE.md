@@ -26,6 +26,14 @@ change or are removed; commit messages alone are not sufficient.
   of `sol-loop`'s bounded rounds and smallest-change bias. `file-pr` opens a
   ready-for-review PR rather than one meant to trigger bots, and hands off to
   `sol-loop` instead of `babysit-pr` when a review was requested.
+  Upstream edits to `babysit-pr` are not merged; their substance goes into
+  `full-send` and `sol-loop` instead. For example, the upstream rule to prove
+  each fix and keep a permanent test only when it meets the repo's testing
+  bar is carried by `full-send` step 5 and `sol-loop`.
+- `sol-loop`'s reviewer brief marks added doc prose the intent does not need
+  (restated ticket behavior, implementation narration, work history) as a
+  should rather than a nit, so the implementer deletes it or argues for it;
+  upstream only asks for bugs, so such prose went unflagged.
 - No workflow requires a GitHub review bot to run. Required CI checks and
   GitHub approvals still apply; delegated review never bypasses protection.
   Host PR notifications may wait for these delivery gates, separately from
@@ -69,6 +77,7 @@ Retain upstream attribution and the MIT license.
 | `council` | "council" | Gets review from models across at least two providers, and loops until they agree. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
+| `catch-up` | "catch up" | Checks whether an old thread's work is still needed, then either drops it cleanly or rebases it and summarizes it. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
@@ -79,6 +88,7 @@ Some skills call others. Install the ones they need too:
 - `full-stop` uses `full-send`.
 - `takeover` uses `modernize`, `sol-loop`, `file-pr`, and `leaving-pr-comments`.
   It also shares `full-send`'s delivery waiting procedure, without its permissions.
+- `catch-up` uses `leaving-pr-comments`.
 - `file-pr` and `modernize` use `leaving-pr-comments` when posting authorized comments.
 
 ## Install
