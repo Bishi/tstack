@@ -48,8 +48,8 @@ pending and the requested delivery depends on them, follow only the
 [delivery waiting procedure](../full-send/SKILL.md#waiting-for-delivery-gates);
 this does not grant full-send's merge or testing permissions. Do not wait for
 GitHub review bots. After CI repairs, conflict resolution, or any branch
-update, prove the changes (commit a test only if it clears the repo's
-testing bar) and rerun `sol-loop` if its agreement no longer
+update, prove the changes before pushing (commit a test only if it clears
+the repo's testing bar) and rerun `sol-loop` if its agreement no longer
 covers the current behavior diff. Before declaring readiness, re-read the live
 PR and require its head to be covered by that agreement as well as
 satisfying the repository's delivery gates. Use `leaving-pr-comments` for
