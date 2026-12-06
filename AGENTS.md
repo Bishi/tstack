@@ -59,7 +59,9 @@ change or are removed; commit messages alone are not sufficient.
   and reports unavailable named members rather than silently replacing them.
 - `AGENTS.md` and `CLAUDE.md` include PowerShell installation and update commands so Windows
   users can install without a Bash shell. Both files explicitly require installs
-  and updates to cover Codex and Claude Code so neither installation is missed.
+  and updates to cover Codex, Claude Code, and Antigravity (agy) so no
+  installation is missed. agy reads global skills only from
+  `~/.gemini/config/skills`, not from `~/.agents/skills`.
 
 - `AGENTS.md` and `CLAUDE.md` contain the former README guidance and the shared
   instruction sync rule so both agents load it directly; `README.md` is removed.
@@ -96,8 +98,8 @@ Some skills call others. Install the ones they need too:
 
 ## Install
 
-"Install" and "update" mean both Codex and Claude Code unless the user explicitly
-limits the request to one. Run the commands for both destinations.
+"Install" and "update" mean Codex, Claude Code, and Antigravity (agy) unless
+the user explicitly limits the request. Run the commands for every destination.
 
 macOS/Linux (Bash):
 
@@ -105,6 +107,8 @@ macOS/Linux (Bash):
 git clone https://github.com/Bishi/tstack
 cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
 cp -R tstack/skills/* ~/.codex/skills/    # Codex
+mkdir -p ~/.gemini/config/skills
+cp -R tstack/skills/* ~/.gemini/config/skills/   # Antigravity (agy)
 ```
 
 Windows (PowerShell), using the shared user skills folder loaded by this
@@ -126,8 +130,9 @@ Copy-Item "$env:USERPROFILE\tstack\skills\*" "$env:USERPROFILE\.agents\skills" -
 ```
 
 If your clone is elsewhere, replace `$env:USERPROFILE\tstack` with its path.
-For Claude Code, use `$env:USERPROFILE\.claude\skills` as the destination in
-both the directory creation and copy commands. Copying overwrites matching
+For Claude Code, use `$env:USERPROFILE\.claude\skills`, and for Antigravity
+(agy), `$env:USERPROFILE\.gemini\config\skills`, as the destination in both
+the directory creation and copy commands. Copying overwrites matching
 skill files but preserves unrelated skills; it does not remove skills deleted
 from the repository. Updated skills are available on the next turn.
 
