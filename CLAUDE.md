@@ -55,8 +55,9 @@ change or are removed; commit messages alone are not sufficient.
   its gate passes; `full-stop` does not. A takeover does not
   grant permission to merge or close a PR.
 - `council` accepts two different providers instead of requiring three, so it
-  works with a two-provider setup. It still defaults to three when available
-  and reports unavailable named members rather than silently replacing them.
+  works with a two-provider setup, and never uses Gemini models even when they
+  are available, because the user does not want Gemini on the council. It
+  reports unavailable named members rather than silently replacing them.
 - `AGENTS.md` and `CLAUDE.md` include PowerShell installation and update commands so Windows
   users can install without a Bash shell. Both files explicitly require installs
   and updates to cover Codex, Claude Code, and Antigravity (agy) so no

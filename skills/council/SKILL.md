@@ -12,12 +12,12 @@ and explore new ideas, skip fixes to code being replaced.
 
 Bring in delegates to help with the user's request, usually for review or
 feedback. Use one strong model per provider, at high reasoning effort, with
-a minimum of two different providers. Default to three providers when
-available, or two when only two are available. Multiple accounts for the same
-provider do not count as different providers. If the user's instructions name
-council members, use those while retaining the two-provider minimum.
-Otherwise pick the latest flagship model from each selected provider, for
-example Claude Opus, GPT Sol, and Gemini Pro.
+a minimum of two different providers. Never use Gemini models, even when
+they are available. Multiple accounts for the same provider do not count as
+different providers. If the user's instructions name council members, use
+those while retaining the two-provider minimum. Otherwise pick the latest
+flagship model from each available provider, for example Claude Opus and
+GPT Sol.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -53,7 +53,6 @@ Rounds: 2
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
 | GPT Sol | 8/10 | 10/10 |
-| Gemini Pro | 7/10 | 9/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
