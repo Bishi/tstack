@@ -58,6 +58,9 @@ change or are removed; commit messages alone are not sufficient.
   works with a two-provider setup, and never uses Gemini models even when they
   are available, because the user does not want Gemini on the council. It
   reports unavailable named members rather than silently replacing them.
+- `sol-loop` and `council` pin GPT Sol 6.1 (`gpt-6.1-sol`) instead of the
+  latest Sol, because the user prefers 6.1 over 6.2 for review. `sol-loop`
+  reports a blocker rather than substituting another Sol version.
 - `AGENTS.md` and `CLAUDE.md` include PowerShell installation and update commands so Windows
   users can install without a Bash shell. Both files explicitly require installs
   and updates to cover Codex, Claude Code, and Antigravity (agy) so no

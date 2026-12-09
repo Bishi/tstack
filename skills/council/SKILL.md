@@ -17,7 +17,8 @@ they are available. Multiple accounts for the same provider do not count as
 different providers. If the user's instructions name council members, use
 those while retaining the two-provider minimum. Otherwise pick the latest
 flagship model from each available provider, for example Claude Opus and
-GPT Sol.
+GPT Sol. For GPT Sol, use version 6.1 (`gpt-6.1-sol` in T3), not 6.2 or a
+later Sol, unless the user names another version.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -52,7 +53,7 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
+| GPT Sol 6.1 | 8/10 | 10/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
