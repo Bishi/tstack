@@ -11,14 +11,15 @@ fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
 Bring in delegates to help with the user's request, usually for review or
-feedback. Use one strong model per provider, at high reasoning effort, with
-a minimum of two different providers. Never use Gemini models, even when
-they are available. Multiple accounts for the same provider do not count as
-different providers. If the user's instructions name council members, use
-those while retaining the two-provider minimum. Otherwise pick the latest
-flagship model from each available provider, for example Claude Opus and
-GPT Sol. For GPT Sol, use version 6.1 (`gpt-6.1-sol` in T3), not 6.2 or a
-later Sol, unless the user names another version.
+feedback. Use one strong model per provider, with a minimum of two different
+providers. Never use Gemini models, even when they are available. Multiple
+accounts for the same provider do not count as different providers. If the
+user's instructions name council members, use those while retaining the
+two-provider minimum. Otherwise, for OpenAI use GPT Astra 6.3
+(`gpt-6.3-astra` in T3), not a newer or other OpenAI model, and for every
+other provider pick its latest flagship model, such as Claude Opus. Unless
+the user names an effort, run OpenAI members at medium reasoning effort and
+all others at high.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -53,7 +54,7 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| GPT Sol 6.1 | 8/10 | 10/10 |
+| GPT Astra 6.3 | 8/10 | 10/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.

@@ -58,9 +58,10 @@ change or are removed; commit messages alone are not sufficient.
   works with a two-provider setup, and never uses Gemini models even when they
   are available, because the user does not want Gemini on the council. It
   reports unavailable named members rather than silently replacing them.
-- `sol-loop` and `council` pin GPT Sol 6.1 (`gpt-6.1-sol`) instead of the
-  latest Sol, because the user prefers 6.1 over 6.2 for review. `sol-loop`
-  reports a blocker rather than substituting another Sol version.
+- `sol-loop` and `council` pin GPT Astra 6.3 (`gpt-6.3-astra`) at medium
+  reasoning effort instead of the latest GPT Sol, because the user prefers
+  Astra 6.3 for review. `sol-loop` keeps its name and trigger but reports a
+  blocker rather than substituting another model or version.
 - `AGENTS.md` and `CLAUDE.md` include PowerShell installation and update commands so Windows
   users can install without a Bash shell. Both files explicitly require installs
   and updates to cover Codex, Claude Code, and Antigravity (agy) so no
@@ -84,7 +85,7 @@ Retain upstream attribution and the MIT license.
 | `full-send` | "full send" | Proves a change, reviews it with `sol-loop`, files its PR, checks delivery gates, and merges. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
 | `council` | "council" | Gets review from models across at least two providers, and loops until they agree. |
-| `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
+| `sol-loop` | "sol loop" | Reviews a change with GPT Astra in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `catch-up` | "catch up" | Checks whether an old thread's work is still needed, then either drops it cleanly or rebases it and summarizes it. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |

@@ -53,14 +53,14 @@ one appears.
    change (`Tests kept: none` is fine when no permanent test cleared the bar).
 5. **Check delivery gates.** Fix required CI failures and get proof for each
    fix before you push it. If a fix, rebase, or conflict resolution changes
-   behavior after Sol agreed, run `sol-loop` again on the PR before merging.
+   behavior after Astra agreed, run `sol-loop` again on the PR before merging.
 6. **Merge** when the merge gate passes.
 7. **Report** in your final message: the PR link, the merge commit, your proof,
    and each decision you made for the user.
 
 ## Waiting for delivery gates
 
-Sol reviews resume through their completion notifications; follow `sol-loop`
+Astra reviews resume through their completion notifications; follow `sol-loop`
 while a reviewer runs. For pending required CI or GitHub approval,
 use the host's PR notification mechanism when available: in T3 Code, finish
 any branch updates, call `watch_pull_request`, then end the turn. This waits
