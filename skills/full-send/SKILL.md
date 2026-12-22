@@ -41,6 +41,10 @@ for the steps under "Asking the user", such as production changes or data
 deletion. It also does not bypass a harness or system approval prompt if
 one appears.
 
+It does not cover a full test suite run that the project reserves for an explicit
+user request. "Full send" is not that request, even when CI runs the full suite.
+Run the focused tests instead.
+
 ## Steps
 
 1. **Finish the change.** Complete the goal from the user's request with the

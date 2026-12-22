@@ -55,6 +55,10 @@ change or are removed; commit messages alone are not sufficient.
   interactions so verification does not turn into lengthy improvised Play Mode
   actions. Upstream has no Play Mode rule. Use other suitable checks and report
   remaining gaps.
+- `full-send`'s testing permission, which `full-stop` shares, excludes full test
+  suite runs that a project reserves for an explicit user request. Upstream's
+  permission replaces every ask-first testing rule, so agents could take "full
+  send" as approval for a long full-suite run the user did not ask for.
 - Keep the original workflow permissions: `full-send` permits merging after
   its gate passes; `full-stop` does not. A takeover does not
   grant permission to merge or close a PR.
