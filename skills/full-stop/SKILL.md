@@ -16,8 +16,9 @@ methods Proof needs, even when a project file says to ask first, for
 example before computer use. Use those methods directly. Its merge
 permission does not apply. The overrides below take precedence.
 
-Full-send's Unity Play Mode exception also applies: keep Play Mode verification
-simple and report complex behavior that remains unverified.
+Full-send's Unity Play Mode rule also applies: use the project's bot or Play Mode
+procedure when it has one, otherwise keep Play Mode verification simple, and
+report behavior that remains unverified.
 
 ## No merging
 
