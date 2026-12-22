@@ -34,11 +34,12 @@ Independently verify the original failure and realistic workflows, following
 repository guidance and permissions. Green mocked tests do not prove the user
 experience works. State what remains unverified.
 
-For Unity Play Mode, limit runtime verification to simple observations and
-interactions, such as entering Play Mode, checking the initial scene, or clicking
-one control. Do not attempt complex gameplay or multi-step interactions just to
-satisfy this rule. Use other suitable checks for those behaviors and report what
-remains unverified.
+For Unity Play Mode, if the project provides a bot or its own Play Mode
+procedure, use it to verify the changed behavior, including multi-step gameplay.
+Otherwise, limit runtime verification to simple observations and interactions,
+such as entering Play Mode, checking the initial scene, or clicking one control,
+and do not attempt complex gameplay just to satisfy this rule. Use other suitable
+checks for behavior you cannot cover and report what remains unverified.
 
 When the requested finish includes a PR, run `sol-loop` on the continuation,
 then use `file-pr` to file or update it. Check the
