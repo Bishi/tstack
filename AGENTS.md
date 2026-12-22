@@ -49,9 +49,12 @@ change or are removed; commit messages alone are not sufficient.
   Survival dependency or project-specific Unity, ticket, or test requirements.
 - `full-send`, `full-stop`, and `takeover` verify Unity Play Mode behavior with
   the project's own bot or Play Mode procedure when it has one, including
-  multi-step gameplay. Without one, they limit it to simple observations and
+  multi-step gameplay. A blanket simple-checks limit contradicted projects that
+  require bot verification, so agents could skip it and leave gameplay changes
+  unproven. Without a bot or procedure, they keep to simple observations and
   interactions so verification does not turn into lengthy improvised Play Mode
-  actions. Use other suitable checks and report remaining gaps.
+  actions. Upstream has no Play Mode rule. Use other suitable checks and report
+  remaining gaps.
 - Keep the original workflow permissions: `full-send` permits merging after
   its gate passes; `full-stop` does not. A takeover does not
   grant permission to merge or close a PR.
